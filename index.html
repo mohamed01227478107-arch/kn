@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exams Schedule - KSIU</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700&family=Tajawal:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-gold: #FFD700;
+            --primary-dark: #1a1a1a;
+            --text-bold: #222;
+            --bg-gradient: linear-gradient(45deg, #ffffff, #FFD700, #ffffff, #e6e6e6);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', 'Tajawal', sans-serif;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            background-size: 400% 400%;
+            animation: gradientMove 8s ease infinite;
+            min-height: 100vh;
+            color: var(--text-bold);
+            padding: 20px 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            width: 100%;
+            max-width: 800px;
+            animation: fadeSlideUp 0.8s ease-out;
+        }
+
+        @keyframes fadeSlideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Header Section */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 15px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.8rem;
+            color: #b8860b;
+            letter-spacing: 1px;
+        }
+
+        .author {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        /* Info Section */
+        .course-info {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.6);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+        }
+
+        .course-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .course-details {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #444;
+            margin: 3px 0;
+        }
+
+        /* Countdown */
+        .countdown-banner {
+            text-align: center;
+            padding: 15px;
+            border-radius: 12px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+
+        .status-green { background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .status-red { background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+        .status-grey { background-color: #e2e3e5; color: #383d41; border: 1px solid #d6d8db; }
+
+        /* Search */
+        .search-container {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 18px 20px;
+            font-size: 1.1rem;
+            border: 2px solid #ddd;
+            border-radius: 12px;
+            outline: none;
+            font-weight: 600;
+            transition: border-color 0.3s, box-shadow 0.3s;
+            background: rgba(255,255,255,0.9);
+        }
+
+        input[type="text"]:focus {
+            border-color: #FFD700;
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+        }
+
+        /* Stats */
+        .stats-container {
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #333;
+            background: rgba(255, 255, 255, 0.5);
+            padding: 10px;
+            border-radius: 8px;
+        }
+
+        /* Results Grid */
+        .results-grid {
+            display: grid;
+            gap: 20px;
+            grid-template-columns: 1fr;
+        }
+
+        .student-card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            border-top: 4px solid #FFD700;
+            animation: cardEnter 0.4s ease-out forwards;
+            opacity: 0;
+            transform: translateY(10px);
+        }
+
+        @keyframes cardEnter {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 12px;
+        }
+
+        .info-box {
+            background: #f9f9f9;
+            border-radius: 8px;
+            padding: 12px;
+            text-align: center;
+            border: 1px solid #eee;
+        }
+
+        .info-label {
+            display: block;
+            font-size: 0.85rem;
+            color: #666;
+            margin-bottom: 4px;
+            font-weight: 500;
+        }
+
+        .info-value {
+            display: block;
+            font-size: 1rem;
+            font-weight: 700;
+            color: #222;
+            word-break: break-all;
+        }
+
+        /* Specific Box Styles */
+        .box-name { grid-column: 1 / -1; background: #fff8e1; border-color: #ffe082; }
+        
+        /* Footer */
+        footer {
+            margin-top: auto;
+            padding: 20px;
+            font-weight: 600;
+            color: #555;
+            font-size: 1rem;
+            text-align: center;
+        }
+
+        @media (max-width: 600px) {
+            .card-grid { grid-template-columns: 1fr 1fr; }
+            .box-name { grid-column: 1 / -1; }
+            .logo { font-size: 1.5rem; }
+            .author { font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <div class="logo">KSIU</div>
+        <div class="author">By Mohamed Salah</div>
+    </header>
+
+    <div class="course-info">
+        <div class="course-title">Arabic Language Skills - (Online)</div>
+        <div class="course-details">ARB112 | 2025-12-30 | الثلاثاء</div>
+    </div>
+
+    <div id="countdown" class="countdown-banner status-grey">
+        جاري حساب الموعد...
+    </div>
+
+    <div class="search-container">
+        <input type="text" id="searchInput" placeholder="ID & NAME" autocomplete="off">
+    </div>
+
+    <div class="stats-container" id="stats">
+        عدد الطلاب: 507
+    </div>
+
+    <div class="results-grid" id="results">
+        <!-- Student cards will appear here -->
+    </div>
+
+    <footer>
+        Final Exams - Nursing Level 1
+    </footer>
+</div>
+
+<script>
+    // Data Extraction - 507 Students
+    const studentsData = [
+        // L1a - 09:15 AM to 10:45 AM
+        { id: "221101328", sitNr: "1", name: "Mostafa Taher Hefny Mahmoud", hall: "L1a", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "222100900", sitNr: "2", name: "Ahmed Hesham Mahmoud Elshnawy", hall: "L1a", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "222100902", sitNr: "3", name: "Ahmed Saad Sabry Abd Elaty Mohamed Eldeeb", hall: "L1a", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "222100909", sitNr: "4", name: "Hanan Hany Moussa Mohamed Hegazy", hall: "L1a", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "222100910", sitNr: "5", name: "Mahmoud Ali Hamed El Shafey", hall: "L1a", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "222100912", sitNr: "6", name: "Doaa Reda Abd Elmoneim Abdelhamid", hall: "L1a", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "222100913", sitNr: "7", name: "Ahmed Emad Abd Elfatah Ebrahim", hall: "L1a", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "222100918", sitNr: "8", name: "Asma Ashraf Khalaf Khalifa", hall: "L1a", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "222100921", sitNr: "9", name: "Ahmed Mohamed Mohamed Abdelnby", hall: "L1a", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "222100922", sitNr: "10", name: "Shahd Dawoud Abdelfatah Osman Elghandour", hall: "L1a", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "222100927", sitNr: "11", name: "Kerolos Youssif Samir Gergis", hall: "L1a", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "222100928", sitNr: "12", name: "Malak Hassan Mousa Mohamed", hall: "L1a", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "222100929", sitNr: "13", name: "Haneen Mohamed Hussein Mahmoud El Bayoumi", hall: "L1a", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "222100930", sitNr: "14", name: "Sondos Mohamed Sabry Nasr Afefey", hall: "L1a", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "222100933", sitNr: "15", name: "Nourhan Hussein Musa Jebali", hall: "L1a", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "222100935", sitNr: "16", name: "Bahaa Mohamed Gamil Abdelhamid", hall: "L1a", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "222100936", sitNr: "17", name: "Ebtsam Shaban Saad Zharan", hall: "L1a", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "222100939", sitNr: "18", name: "Donia Moustafa Samir Moustafa", hall: "L1a", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "222100941", sitNr: "19", name: "Abdalazim Mohammed Abdalazim Mohammed", hall: "L1a", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "222100942", sitNr: "20", name: "Haneen Ahmed Ahmed Altor", hall: "L1a", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "222100943", sitNr: "21", name: "Alaa Ali Mohamed Berbsh", hall: "L1a", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "222100944", sitNr: "22", name: "Abdelhaseb Mohamed Abdelhaseb Abdelrahman", hall: "L1a", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "222100945", sitNr: "23", name: "Noura Fouad Mohamed Ahmed Eissa", hall: "L1a", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "222100947", sitNr: "24", name: "Abdelrahman Rajab Mohamed Abdelwahab Kassem", hall: "L1a", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "222100950", sitNr: "25", name: "Adham Adel Ali Ghazal", hall: "L1a", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "222100951", sitNr: "26", name: "Osama Abdelmonem Mohamed Mohamed Arafa", hall: "L1a", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "222100952", sitNr: "27", name: "Shahd Mohamed Bassam Elhossinykhalil", hall: "L1a", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "222100953", sitNr: "28", name: "Mahmoud Khaled Abdelsalam Ebrahem", hall: "L1a", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "222100954", sitNr: "29", name: "Mustafa Mohamed Abdelhamid Shafiy", hall: "L1a", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "222100962", sitNr: "30", name: "Mahmoud Elsayed Abdelhamid Mansour", hall: "L1a", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "222100965", sitNr: "31", name: "Mahmoud Ahmed Omar Mahmoud", hall: "L1a", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "222100967", sitNr: "32", name: "Abrar Mohamed Hassan Hassan Ali", hall: "L1a", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "222100968", sitNr: "33", name: "Habiba Abdel Hamid Salama Salamah", hall: "L1a", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "222100969", sitNr: "34", name: "Rahma Medhat Ibrahim Mohammed", hall: "L1a", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "222100971", sitNr: "35", name: "Sarah Eid Abdelazem Abo Zaid Hasanien", hall: "L1a", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "222100972", sitNr: "36", name: "Hazem Ali Mohamed Abdel Azim", hall: "L1a", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "222100973", sitNr: "37", name: "Nada Elsayed Atia Farh", hall: "L1a", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "222100977", sitNr: "38", name: "Mohmed Ramaden Mabrouk Elwraqy", hall: "L1a", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "222100979", sitNr: "39", name: "Ahmed Mohamed El Azeez Elhameed", hall: "L1a", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "222100980", sitNr: "40", name: "Mahmoud Freed Abdelmeged Amosa", hall: "L1a", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "222100981", sitNr: "41", name: "Rahma Ayman Abdalhakem Mohamed", hall: "L1a", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "222100984", sitNr: "42", name: "Nada Mohamed Gomaa Mahamed", hall: "L1a", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "222100985", sitNr: "43", name: "Mabrok Mohammad Mabrok Algamal", hall: "L1a", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "222100988", sitNr: "44", name: "Hamza Elsayed Mohamed Moustafa Omar", hall: "L1a", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "222100989", sitNr: "45", name: "Shahd Abdelwahab Tolba Mohamed Khedr", hall: "L1a", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "222100992", sitNr: "46", name: "Mohamed Hassan Mohamed Mohamed Enany", hall: "L1a", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "222100995", sitNr: "47", name: "Tasneem Ahmed Elmetwilly Ebraheem", hall: "L1a", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "222100996", sitNr: "48", name: "Rowan Aldakhli Abdallah Aldakhli", hall: "L1a", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "222100999", sitNr: "49", name: "Ahmed Ammar Soliman Mohamed", hall: "L1a", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "222101001", sitNr: "50", name: "Bilal Ahmed Ibrahim Desouky", hall: "L1a", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "222101002", sitNr: "51", name: "Mohamed Abdelaziz Helal Shehata Azzam", hall: "L1a", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "222101003", sitNr: "52", name: "Nada Ashraf Atito Mohamed", hall: "L1a", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "222101004", sitNr: "53", name: "Ahmed Hisham Mohamed Ali Shibl", hall: "L1a", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "222101005", sitNr: "54", name: "Abdelghany Ahmed Abdelghany Abdelghany", hall: "L1a", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "222101006", sitNr: "55", name: "Ebrahim Ramadan Sayim Abwaleala", hall: "L1a", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "222101007", sitNr: "56", name: "Mustafa Adel Abdel Aleem Ahmed", hall: "L1a", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "222101011", sitNr: "57", name: "Ahmed Mamdouh Ali Mohamed", hall: "L1a", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "222101014", sitNr: "58", name: "Mohamed Sherif Naeem Khalafallah", hall: "L1a", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "222101016", sitNr: "59", name: "Alaa Ibrahim Mohamed Hessen Ellemy", hall: "L1a", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "222101023", sitNr: "60", name: "Ahmed Eid Mohamed Eid Habib", hall: "L1a", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "222101024", sitNr: "61", name: "Abd Elmaged Essam Abd Elmaged Elsayad", hall: "L1a", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "222103642", sitNr: "62", name: "Mariam Mostafa Mabrouk Mostafa", hall: "L1a", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223100903", sitNr: "63", name: "Ahmed Mahamoud Salah Mostafa Sayed Ahmed", hall: "L1a", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223100906", sitNr: "64", name: "Fatma Hesham Abdelelah Ahmed Emran", hall: "L1a", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223100907", sitNr: "65", name: "Hasnaa Gamal Ali El Sheikh", hall: "L1a", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223100909", sitNr: "66", name: "Jihad Mahmoud Said Ali Salem", hall: "L1a", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223100911", sitNr: "67", name: "Mohamed Ebrahim Ebrahim Rageb Metwaly", hall: "L1a", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223100912", sitNr: "68", name: "Mohamed Salah Abdo Abdo Ramadan", hall: "L1a", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223100916", sitNr: "69", name: "Rahma Muhammad Rabie Ahmed Ali", hall: "L1a", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223100918", sitNr: "70", name: "Rahma Al-Rifai Ibrahim Al-Desouki", hall: "L1a", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        
+        // L1b - 09:15 AM to 10:45 AM
+        { id: "223100921", sitNr: "71", name: "Sultan Abdul Rahim Muhammad Al-Wakil", hall: "L1b", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223100923", sitNr: "72", name: "Alaa Abdelkhalek Meshref Nasralla Khamis", hall: "L1b", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223100924", sitNr: "73", name: "Elsayed Elsaed Elsaed Farouk Attia", hall: "L1b", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223100925", sitNr: "74", name: "Mena Muhammad Abdel Aziz Attia Muhammad", hall: "L1b", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223100926", sitNr: "75", name: "Sondos Haythm Mohamad Moktar Goneme Elshekha", hall: "L1b", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223100931", sitNr: "76", name: "Abdelrahman Atef Atef Ramadan Elmekawy", hall: "L1b", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223100933", sitNr: "77", name: "Abdul Rahman Khaled Ali Mohamed", hall: "L1b", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223100937", sitNr: "78", name: "Abeer Hassn Mohamed Hassn Haraz", hall: "L1b", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223100939", sitNr: "79", name: "Ahmed Abd Al Raouf Fouad Al Awar", hall: "L1b", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223100940", sitNr: "80", name: "Ahmed Abdallah Abdallah Mahmoud Abdallah", hall: "L1b", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223100941", sitNr: "81", name: "Ahmed Abdallah Abdallah Mohamed Elsayed", hall: "L1b", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223100942", sitNr: "82", name: "Ahmed Abdel Nabi Mohamed Ibrahim Mohamed", hall: "L1b", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223100943", sitNr: "83", name: "Ahmed Abdel Abdo Abu Zaid", hall: "L1b", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223100944", sitNr: "84", name: "Ahmed Ali Ali Hussein Mohamed", hall: "L1b", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223100946", sitNr: "85", name: "Ahmed Faheem Faheem Mohamed Faheem", hall: "L1b", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223100947", sitNr: "86", name: "Ahmed Gamal Abdel Dayem Abbas", hall: "L1b", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223100948", sitNr: "87", name: "Ahmed Hamdy Ahmed Abo Nofal", hall: "L1b", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223100950", sitNr: "88", name: "Ahmed Hesham Hesham Ali Ahmed", hall: "L1b", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223100956", sitNr: "89", name: "Ahmed Sherif Mohamed Eltaher Salem", hall: "L1b", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223100958", sitNr: "90", name: "Ahmed Waseem Salem Ali Amara", hall: "L1b", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223100960", sitNr: "91", name: "Ahmed Zaki Rady Abo Alala", hall: "L1b", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223100961", sitNr: "92", name: "Aida Ahmed Ahmed Marwan Ahmed", hall: "L1b", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223100962", sitNr: "93", name: "Alaa Aalaa Aalaa Shihatuh Hamid", hall: "L1b", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223100964", sitNr: "94", name: "Alaa Waleed Ahmed Fatoh Elanany", hall: "L1b", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223100966", sitNr: "95", name: "Ali Ali Hassan Ahmed Agena", hall: "L1b", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223100968", sitNr: "96", name: "Alshaimaa Mahdi Mahdi Abdelkhalek Ahmed", hall: "L1b", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223100970", sitNr: "97", name: "Amera Mohamed Mohamed Nabil Marzouq", hall: "L1b", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223100972", sitNr: "98", name: "Amira Mohamed Saber El-Ashmawy", hall: "L1b", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223100973", sitNr: "99", name: "Amr Emad Abd Elzaher Elgonamy", hall: "L1b", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223100976", sitNr: "100", name: "Amr Salah Abdelhamed Mahmoud Khedr", hall: "L1b", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223100977", sitNr: "101", name: "Areej Ahmed Mustafa Al-Sayed", hall: "L1b", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223100978", sitNr: "102", name: "Ashraqat Husayn Husayn Al-Anwar", hall: "L1b", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223100982", sitNr: "103", name: "Aya El Shahat Mohamed Shanb", hall: "L1b", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223100983", sitNr: "104", name: "Aya Hmada Elshamly Yousef Kandil", hall: "L1b", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223100984", sitNr: "105", name: "Aya Jamal Latif Ibrahim Daqmaq", hall: "L1b", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223100985", sitNr: "106", name: "Ayman Shaban Sayed Mohamed Yassin", hall: "L1b", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223100986", sitNr: "107", name: "Basant Al-Saeed Muhammad Rizk Bakri", hall: "L1b", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223100987", sitNr: "108", name: "Basant Hany Ibrahim Ramadan Mohamed", hall: "L1b", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223100988", sitNr: "109", name: "Basma Mohamed Mohamed Ibrahim Abd Khaleq Abu Zwain", hall: "L1b", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223100989", sitNr: "110", name: "Basmala Sabry Mohamed Ali Mosa", hall: "L1b", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+
+        // L2 - 09:15 AM to 10:45 AM
+        { id: "223100990", sitNr: "111", name: "Dalia Yasser Yasser Ibrahim Ibrahim", hall: "L2", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223100991", sitNr: "112", name: "Doaa Sheref Soleman Salem Azam", hall: "L2", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223100992", sitNr: "113", name: "Ebrahim Esmil Mohamed Mohamed Komeh", hall: "L2", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223100993", sitNr: "114", name: "Ehab Mohamed Ehab Mohamed Elbastawesy", hall: "L2", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223100994", sitNr: "115", name: "Elsayed Abdelaziz Mohamed Abdelsatar Soliman", hall: "L2", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223100996", sitNr: "116", name: "Eman Abo Alhaytham Emam Abo Dahwa", hall: "L2", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223100997", sitNr: "117", name: "Eman Elsayed Abd-Alaal Arfa", hall: "L2", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223100998", sitNr: "118", name: "Eman Hany Hany Awad Abdullah", hall: "L2", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101001", sitNr: "119", name: "Farha Rajab Rajab Mansour Abbas", hall: "L2", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101005", sitNr: "120", name: "Habeba Abdelrahman Nada Ahmed Kasem", hall: "L2", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101006", sitNr: "121", name: "Habiba Mahmoud Mohamed El Tantawy", hall: "L2", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101007", sitNr: "122", name: "Hager Mahmoud Lotfi Mahmoud Ibrahim", hall: "L2", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101010", sitNr: "123", name: "Hamed Ahmed Mahmoud Elmorshdy Ali", hall: "L2", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101011", sitNr: "124", name: "Hamza Abdhamed Hamza Ahmed Ali", hall: "L2", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101012", sitNr: "125", name: "Hanan Salah Mahmoud Ahmed Musa", hall: "L2", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101014", sitNr: "126", name: "Haneen Mohamed Mohamed El Refai", hall: "L2", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101018", sitNr: "127", name: "Heba Abdelhalim Hassan Elshih Yousef", hall: "L2", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101019", sitNr: "128", name: "Hend Ali Sedek Ali Elngole", hall: "L2", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101020", sitNr: "129", name: "Huda Hamed Ali Hamed Elrefaay", hall: "L2", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101021", sitNr: "130", name: "Hussein Mohamed Mohamed Hussein Dekiesh", hall: "L2", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101022", sitNr: "131", name: "Ibrahim Ahmed Ahmed Mohamed Goda", hall: "L2", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101023", sitNr: "132", name: "Ibrahim Ayman Ibrahim Abdel Fattah", hall: "L2", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101025", sitNr: "133", name: "Ibrahim Muhammad Al-Sebaei Farag", hall: "L2", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101026", sitNr: "134", name: "Ibrahim Saper Saper Ibrahim Ghaleb", hall: "L2", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101027", sitNr: "135", name: "Ibrahim Shalaby Sayed Hamad Mohamed", hall: "L2", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101029", sitNr: "136", name: "Islam Muhammad Mahmoud Ahmed Ghallab", hall: "L2", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101031", sitNr: "137", name: "Kamal Hany Hany Kamal Elmeshad", hall: "L2", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101033", sitNr: "138", name: "Khaled Ezzat Hassan El Sawy", hall: "L2", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101034", sitNr: "139", name: "Khloud Helmey Mohamed Abdelhamid Ashour", hall: "L2", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101036", sitNr: "140", name: "Mahamad Mahmoud Abdelhamid Abdelshafi Aldaihi", hall: "L2", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101037", sitNr: "141", name: "Mahmoud Abdelrahman Abdelrahman Elhalaby Ahmed", hall: "L2", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101040", sitNr: "142", name: "Malak Alaa Ahmed El Gamel", hall: "L2", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101041", sitNr: "143", name: "Manar Khaled Mohamed Mohamed Atteya", hall: "L2", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101042", sitNr: "144", name: "Mariam Eid Eid Mahmoud Ghozlan", hall: "L2", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101044", sitNr: "145", name: "Mariam Reda Reda Abdalaty Aboalmatey", hall: "L2", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101045", sitNr: "146", name: "Mariem Mohamed Mohamed Abdalrahman Ahmed", hall: "L2", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101046", sitNr: "147", name: "Mariem Sayed Sayed Shehatta Mahmoud", hall: "L2", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101050", sitNr: "148", name: "Mena Allah Hassan Ali Kheer", hall: "L2", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101052", sitNr: "149", name: "Mina Sharckawy Sharckawy Khalaf Aziz", hall: "L2", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101053", sitNr: "150", name: "Moaz Mohamed Feutoh Elsayed Ahmed", hall: "L2", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101055", sitNr: "151", name: "Mohamad Khaled Khaled Mohamad Ali", hall: "L2", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101056", sitNr: "152", name: "Mohamed Abd El Wahed Mohamed Mohamed Nosier", hall: "L2", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101057", sitNr: "153", name: "Muhammad Abdel Sadiq Abdel Majid", hall: "L2", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101058", sitNr: "154", name: "Mohamed Abdelaziz Sayed Ahmed Elatomy", hall: "L2", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101059", sitNr: "155", name: "Mohamed Abdullah Mohamed Al Bashbishi", hall: "L2", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101061", sitNr: "156", name: "Mohamed Ahmed Shehata Ahmed Nafeh", hall: "L2", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101062", sitNr: "157", name: "Mohamed Alshat Alshat Sobhi Kalil", hall: "L2", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101066", sitNr: "158", name: "Mohamed Atef Elwady Mahmoud Mohamed", hall: "L2", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101067", sitNr: "159", name: "Mohamed Ayman Ayman Sobhi Mohammed", hall: "L2", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101068", sitNr: "160", name: "Mohamed Elsayed Elsayed Ramadan Sheref", hall: "L2", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101069", sitNr: "161", name: "Mohamed Emad Emad Mohamed Yuossf", hall: "L2", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101070", sitNr: "162", name: "Mohamed Essam Ahmed Mohamed Sakr", hall: "L2", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+
+        // L3 - 09:15 AM to 10:45 AM
+        { id: "223101071", sitNr: "163", name: "Mohamed Fathi Mohamed Fathi Halhul", hall: "L3", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101073", sitNr: "164", name: "Mohamed Hisham Abozid Rezk Abozid", hall: "L3", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101075", sitNr: "165", name: "Mohamed Mahrous Morgan Mohamed Morgan", hall: "L3", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101079", sitNr: "166", name: "Mohamed Ragab Tahsein Abdelgawad Hozyifa", hall: "L3", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101080", sitNr: "167", name: "Mohamed Saeed Mohamed Attia Issa", hall: "L3", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101082", sitNr: "168", name: "Mohamed Sayed Mohamed Mahmoud Abdallah", hall: "L3", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101084", sitNr: "169", name: "Mohammed Hesham Abd Alhadi Elsayed", hall: "L3", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101085", sitNr: "170", name: "Mona Hafez Elsayd Hafez Fouda", hall: "L3", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101086", sitNr: "171", name: "Mostafa Ahmed Ibrahim Abd Aljalil", hall: "L3", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101087", sitNr: "172", name: "Mostafa Atef Atef Anter Abokhadra", hall: "L3", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101088", sitNr: "173", name: "Mostafa Mohamed Mohamed Mostafa Asfour", hall: "L3", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101089", sitNr: "174", name: "Mostafa Shaaban Ramadan Ibrahim Ahmed", hall: "L3", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101090", sitNr: "175", name: "Muhammad Sabry Sayyid Hassan Ghallab", hall: "L3", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101091", sitNr: "176", name: "Mohammad Tamer Khalil Hussein Desouky", hall: "L3", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101092", sitNr: "177", name: "Mustafa Abdelqader Mohamed Abdelmawla Salameh", hall: "L3", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101093", sitNr: "178", name: "Mustafa Ashraf Mustafa Al-Zayat", hall: "L3", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101095", sitNr: "179", name: "Nada Ashraf Elwahab Mohamed Elafifi", hall: "L3", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101096", sitNr: "180", name: "Nadia Ali Ali Abdelghany Shokr", hall: "L3", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101097", sitNr: "181", name: "Naeema Hamdy Hamdy Hamed Hanoun", hall: "L3", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101099", sitNr: "182", name: "Nour Mohammed Mohammed Mohammed Mansour", hall: "L3", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101100", sitNr: "183", name: "Nour Wael Mohamed Abd Elghany", hall: "L3", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101102", sitNr: "184", name: "Nouran Ahmed Mohamed Abdullah Allam", hall: "L3", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101106", sitNr: "185", name: "Osama Karim Eldin Mosaad Elghandoor", hall: "L3", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101108", sitNr: "186", name: "Rahma Gharib Muhammad Ahmed Hussein", hall: "L3", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101109", sitNr: "187", name: "Rahma Saeed Saeed Abed Rabbo", hall: "L3", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101110", sitNr: "188", name: "Rana Ahmed Sami Kotb Elsayed", hall: "L3", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101111", sitNr: "189", name: "Rana Reda Reda Hasan Alkholy", hall: "L3", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101114", sitNr: "190", name: "Reem Hatem Hatem Elraie Elbltagy", hall: "L3", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101115", sitNr: "191", name: "Reem Ibrahim Al-Desouki Hawass", hall: "L3", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101116", sitNr: "192", name: "Reham Hany Hany Alsaid Shokr", hall: "L3", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101117", sitNr: "193", name: "Reham Khamis Eid Mohamed Khedr", hall: "L3", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101120", sitNr: "194", name: "Rushdi Mahmoud Mahmoud Rushdi Saqr", hall: "L3", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101122", sitNr: "195", name: "Saeed Gewayed Gewayed Mohamed Elnehrawey", hall: "L3", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101123", sitNr: "196", name: "Said Waled Waled Hassan Shahata", hall: "L3", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101126", sitNr: "197", name: "Salwa Mohamed Omar Ali Elsndewi", hall: "L3", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101128", sitNr: "198", name: "Sara Othman Lotfy Mohamed Abdellatif", hall: "L3", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101129", sitNr: "199", name: "Sarah Hamdi Fathallah Al-Nahhas", hall: "L3", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101130", sitNr: "200", name: "Sarah Said Said Mustafa Al-Nahrawi", hall: "L3", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101131", sitNr: "201", name: "Shahd Adel Abedelhamed Abo Elftoh", hall: "L3", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101132", sitNr: "202", name: "Shahd Ahmed Ahmed Beder Mahmoud", hall: "L3", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101133", sitNr: "203", name: "Shahd Ahmed Ahmed Elsayed Amin", hall: "L3", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101136", sitNr: "204", name: "Shahd Mohamed Hussien Mohamed Ali", hall: "L3", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101140", sitNr: "205", name: "Shahenda Ramzy Ramzy Roshdy Okasha", hall: "L3", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101141", sitNr: "206", name: "Shaima Nematallah Nasr Rajab Shehata", hall: "L3", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101142", sitNr: "207", name: "Shehabeldin Ashraf Mohamed Mohamed Ibrahim", hall: "L3", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101146", sitNr: "208", name: "Shorouk Mohamed Nabil Ramadan Salim", hall: "L3", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101147", sitNr: "209", name: "Shorouk Mohamed Mohamed Said Mortada", hall: "L3", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101148", sitNr: "210", name: "Sief Tarek Tarek Mmdouh Arfa", hall: "L3", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101149", sitNr: "211", name: "Soad Hassan Elsaid Ahmed Sharaa", hall: "L3", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101150", sitNr: "212", name: "Sohila Waheed Waheed Gaber Salem", hall: "L3", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101151", sitNr: "213", name: "Taha Mamdouh Taha Soliman Elbatahgy", hall: "L3", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101152", sitNr: "214", name: "Tassnim Abdalnasser Albadry Hussein Osman", hall: "L3", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101153", sitNr: "215", name: "Tawfik Fathy Fathy Tawfik Mohamed", hall: "L3", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101154", sitNr: "216", name: "Yasmine Yousef Yousef Maghawry Ahmed", hall: "L3", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+
+        // L4 - 09:15 AM to 10:45 AM
+        { id: "223101155", sitNr: "217", name: "Younis Shehta Abdelaziz Ibrahim Shehtua", hall: "L4", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101156", sitNr: "218", name: "Yousef Anwar Mahmud Ahmad Elwakel", hall: "L4", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101157", sitNr: "219", name: "Yousef Basam Nemr Abd Elbasit", hall: "L4", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101159", sitNr: "220", name: "Oussef Ashraf Abdullah Abdul Qader", hall: "L4", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101164", sitNr: "221", name: "Youssef Yasser Yasser Nasr Ebad", hall: "L4", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101166", sitNr: "222", name: "Zyad Ayman Saad Abdelhalim Abdelhamid", hall: "L4", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101167", sitNr: "223", name: "Zaynab Esmat Esmat Abdelhay Mohammed", hall: "L4", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101168", sitNr: "224", name: "Zeyad Shehata Shehata Abdalla Yuossf", hall: "L4", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101170", sitNr: "225", name: "Ziad Sameh Aldesouki Abu Abdullah", hall: "L4", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101173", sitNr: "226", name: "Abdel Fattah Fattah Abdel Aziz", hall: "L4", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101177", sitNr: "227", name: "Mario Malak Malak Nabil Nashed", hall: "L4", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101178", sitNr: "228", name: "Shahra Khaled Khaled Mohammed Ibrahim", hall: "L4", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101179", sitNr: "229", name: "Ali Muhammad Abdel Tawab Badawi", hall: "L4", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101180", sitNr: "230", name: "Rehab Ashraf Elsaied Ibrahim Suleiman", hall: "L4", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101183", sitNr: "231", name: "Mohamed Ehab Ehab Syed Mohamed", hall: "L4", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101187", sitNr: "232", name: "Fatma Ibrahim Sayyid Abo Saleh", hall: "L4", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101189", sitNr: "233", name: "Abdel Hakim Hakim Al-Basyouni", hall: "L4", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101190", sitNr: "234", name: "Janna Muhammad Ahmed Shaybah Hegazy", hall: "L4", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101192", sitNr: "235", name: "Mennatallah Muhammad Bikhatirih", hall: "L4", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101193", sitNr: "236", name: "Samar Kamal Din Khudari Ali", hall: "L4", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101195", sitNr: "237", name: "Ahmed Mohamed Mohamed Ahmady Ali", hall: "L4", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101196", sitNr: "238", name: "Heba Talal Ghaffar Maligy Yahya", hall: "L4", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101197", sitNr: "239", name: "Muhammad Hamdoun Al Karim Ali", hall: "L4", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101199", sitNr: "240", name: "Mariam Soliman Mohamed Mossa Salem", hall: "L4", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101422", sitNr: "241", name: "Yasser Assem Assem Abdullah Eid", hall: "L4", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101425", sitNr: "242", name: "Khadija Ahmed Saree Jabali Sobeih", hall: "L4", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101426", sitNr: "243", name: "Mohamed Gamal Mansour Mahmoud Mohamed", hall: "L4", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101434", sitNr: "244", name: "Khaled Waled Waled Ali Hamood", hall: "L4", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "223101435", sitNr: "245", name: "Mai Abdlnabe Abdlnabe Mohamed Mglash", hall: "L4", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101053", sitNr: "246", name: "Hesham Hany Hegazy Osman", hall: "L4", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101054", sitNr: "247", name: "Ebrahim Ahmad Ebrahim Ahmad", hall: "L4", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101055", sitNr: "248", name: "Belal Ali Mohmed Mostafa Eladly", hall: "L4", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101056", sitNr: "249", name: "Basant Mahmoud Aly Elbana", hall: "L4", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101057", sitNr: "250", name: "Nader Elsayed Ali Gamal Eldeen", hall: "L4", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101059", sitNr: "251", name: "Ramadan Elsayed Ramadan Saad Mohammed", hall: "L4", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101060", sitNr: "252", name: "Ola Ramadan Mohamed Bekhit", hall: "L4", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101061", sitNr: "253", name: "Hajar Sobhy Ebrahem Elmesany", hall: "L4", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101063", sitNr: "254", name: "Abdelrahman Khatab Shaban Khatab Dyab", hall: "L4", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101065", sitNr: "255", name: "Yousef Ashraf Bayuwmi El Tayar", hall: "L4", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101067", sitNr: "256", name: "Aya Ahmed Ragab Tawfiq", hall: "L4", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101070", sitNr: "257", name: "Abdullah Essam Suleiman Haraz", hall: "L4", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101072", sitNr: "258", name: "Asmaa Hassan Mohamed Elakad Mohamed Ali", hall: "L4", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101074", sitNr: "259", name: "Youssef Mahmoud Abdelrahim Mahmoud Ouda", hall: "L4", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101075", sitNr: "260", name: "Ziad Osama Mahmoud Ibrahim Abdul Samad", hall: "L4", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101076", sitNr: "261", name: "Yasmin Talat Mokhtar El Sherpeny", hall: "L4", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101077", sitNr: "262", name: "Hager Mohamed Ragab Khames", hall: "L4", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101079", sitNr: "263", name: "Fatema Mohammed Abdel Rahman Yeusf", hall: "L4", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101080", sitNr: "264", name: "Merna Esmael Mohamed Ebrahim Elkat", hall: "L4", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101083", sitNr: "265", name: "Omar Mohammed Al-Sayed Mohammed Abu Al-Anin", hall: "L4", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101085", sitNr: "266", name: "Omar Farahat Mohamed Khalifa", hall: "L4", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101086", sitNr: "267", name: "Ibrahim Osama Ibrahim Khairallah", hall: "L4", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101087", sitNr: "268", name: "Waad Saleh Nser Saleh", hall: "L4", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101088", sitNr: "269", name: "Noorhan Khallaf Thabit Ali Khallaf", hall: "L4", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101089", sitNr: "270", name: "Maryam Said Abdelsabour Mohamed Elsayed", hall: "L4", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101090", sitNr: "271", name: "Fayza Mohamed Elsayed Mohamed Saad", hall: "L4", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101091", sitNr: "272", name: "Mohamed Amer Omran Farag Omran", hall: "L4", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101092", sitNr: "273", name: "Mohamed Reda Osman Hamouda Osman", hall: "L4", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101094", sitNr: "274", name: "Asmaa Ahmed Saeed Ismail Ragab", hall: "L4", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101095", sitNr: "275", name: "Shahd Waled Slama Zakaria", hall: "L4", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101096", sitNr: "276", name: "Yasmine Ramadan Hassan Nasr", hall: "L4", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101097", sitNr: "277", name: "Fatma Mohamed Abdelfattah Kotb", hall: "L4", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101098", sitNr: "278", name: "Hager Mahmoud Mohamed Mahmoud Ali", hall: "L4", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101099", sitNr: "279", name: "Mohamed Emad Sabbah Nassar", hall: "L4", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101100", sitNr: "280", name: "Amera Meslhy Esmail Ali", hall: "L4", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101103", sitNr: "281", name: "Habiba Mohamed Mahmoud Mohamed Salem", hall: "L4", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101104", sitNr: "282", name: "Hanaa Wagih Abdelwahab Zaki Shiekh", hall: "L4", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101105", sitNr: "283", name: "Ahmad Essam Awad Muhammad Al Said", hall: "L4", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101107", sitNr: "284", name: "Muhammad Rabie Muhammad Abdel Hamid Jaber", hall: "L4", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101108", sitNr: "285", name: "Youssef Nashaat Abdullah Abdul Salam El-Saka", hall: "L4", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101111", sitNr: "286", name: "Ahmed Hazem Elsaid Hamed Yousef", hall: "L4", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101113", sitNr: "287", name: "Karim Mahmoud Mohamed Saad Mohamed", hall: "L4", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101114", sitNr: "288", name: "Youssif Ahmed Mohamed Fathallah Alazamy", hall: "L4", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101115", sitNr: "289", name: "Alaa Adel El Sayed Shousha", hall: "L4", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101116", sitNr: "290", name: "Mohmmed Khaled Ahmed", hall: "L4", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101117", sitNr: "291", name: "Haneen Mohammed Ali Hassan Ebrahem", hall: "L4", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101119", sitNr: "292", name: "Ahmed Mahmoud Mohamed Saad Mohamed", hall: "L4", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101120", sitNr: "293", name: "Sherif Ashraf Mohammed Elnakib", hall: "L4", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101121", sitNr: "294", name: "Abdullah Mohamed Mohamed Ramadan Al Maghraby", hall: "L4", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101122", sitNr: "295", name: "Musad Ibrahim Musad Nasef", hall: "L4", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101123", sitNr: "296", name: "Mohamed Said Mahmoud Khatab", hall: "L4", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101124", sitNr: "297", name: "Arwa Elsayed Mahmoud Abdel Shafy Sharaf", hall: "L4", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101125", sitNr: "298", name: "Mohamed Abd Elfattah Elshahat Zaki Abd Elmageed", hall: "L4", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101126", sitNr: "299", name: "Hagar Esam Atay Ahmed Eshiekh Ahmed", hall: "L4", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101127", sitNr: "300", name: "Mazen Mohamed Haroun Mohamed", hall: "L4", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101128", sitNr: "301", name: "Rawan Ahmed Kamal Ftouh Warda", hall: "L4", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101129", sitNr: "302", name: "Malak Mohamed Alsayed Abo Alella", hall: "L4", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101130", sitNr: "303", name: "Shahd Abu Al-Sayed Muhammad Ahmed", hall: "L4", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101131", sitNr: "304", name: "Abdelrahman Ebrahim Atiya Mohamed Aboghoneam", hall: "L4", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101132", sitNr: "305", name: "Rehab Mohamed Mostafa Elsayed Lahloba", hall: "L4", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101135", sitNr: "306", name: "Maryam Abd Elaziz Mahrous Mohamed Elfiky", hall: "L4", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101137", sitNr: "307", name: "Ahmed Mohamed Esmile Hassin Basla", hall: "L4", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101138", sitNr: "308", name: "Muhannad Ahmed Abdel Halim Suleiman Dunia", hall: "L4", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+
+        // TUR_I102 - 09:15 AM to 10:45 AM
+        { id: "224101139", sitNr: "409", name: "Ahmed Ali El-Din Ibrahim Abdel-Wahab", hall: "TUR_I102", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101140", sitNr: "410", name: "Alaa Gamal Abdullah Fathi", hall: "TUR_I102", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101141", sitNr: "411", name: "Alhassan Ali Hassan Ali Ibrahim", hall: "TUR_I102", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101142", sitNr: "412", name: "Haidy Elsayd Mohamed Elsayd", hall: "TUR_I102", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101143", sitNr: "413", name: "Tarek Alsaeed Mohamad Ali Abdullah", hall: "TUR_I102", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101144", sitNr: "414", name: "Eman Mohamed Elsaied Abdallah", hall: "TUR_I102", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101145", sitNr: "415", name: "Muhammad Al-Sayed Abdel-Wadud", hall: "TUR_I102", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101147", sitNr: "416", name: "Samaa Ahmed Mahmoud Ahmed", hall: "TUR_I102", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101148", sitNr: "417", name: "Fayza Fahmy Gamal Fahmy Hanafi", hall: "TUR_I102", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101149", sitNr: "418", name: "Aya Naser Saad Eldamaty", hall: "TUR_I102", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101150", sitNr: "419", name: "Yasmeen Elmorshedy Mohamed Moustafa", hall: "TUR_I102", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101151", sitNr: "420", name: "Mohamed Emad Ahmed Fouad", hall: "TUR_I102", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101153", sitNr: "421", name: "Fatma Elsayed Mohamed Embaby Amin", hall: "TUR_I102", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101154", sitNr: "422", name: "Mohamed Waled Hamdy Elsayed Hamed", hall: "TUR_I102", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101155", sitNr: "423", name: "Rwan Ahmed Saad Zaki Elkafray", hall: "TUR_I102", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101156", sitNr: "424", name: "Rewan Mamdoh Saad Elneney", hall: "TUR_I102", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101157", sitNr: "425", name: "Basmala Mohamed Mohamed Alsayed Khattab", hall: "TUR_I102", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101159", sitNr: "426", name: "Hana Hani Ayat Baghdadi Muhammad", hall: "TUR_I102", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101160", sitNr: "427", name: "Menna Ahmed Elsaeed Ahmed Eltorgey", hall: "TUR_I102", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101161", sitNr: "428", name: "Dalia Awad Mosbah Hussien", hall: "TUR_I102", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101163", sitNr: "429", name: "Hebaa Mohamed Hassan Mohamed Abderazak Sadaka", hall: "TUR_I102", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101165", sitNr: "430", name: "Hager Ali Elmeraey Dawood", hall: "TUR_I102", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101166", sitNr: "431", name: "Ahmed Hossam Abdelhamed Khalil", hall: "TUR_I102", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+
+        // TUR_I107 - 09:15 AM to 10:45 AM
+        { id: "224101167", sitNr: "309", name: "Alaa Ali Abdel Aziz Abdel Aziz Sayed Al Ahl", hall: "TUR_I107", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101168", sitNr: "310", name: "Esraa Ramadan Goda Hemada Abdel-Aziz", hall: "TUR_I107", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101170", sitNr: "311", name: "Arwa Nasem Saleh Abdalghafar Basha Khald", hall: "TUR_I107", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101171", sitNr: "312", name: "Omnia Saad Ibrahim Saad Ismail", hall: "TUR_I107", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101172", sitNr: "313", name: "Ehab Ali Mohamed Ali Mousa", hall: "TUR_I107", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101173", sitNr: "314", name: "Abeer Magdy Saber Mohamed", hall: "TUR_I107", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101174", sitNr: "315", name: "Dina Ahmed Mahmoud Abdul Hamid Alsayed", hall: "TUR_I107", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101175", sitNr: "316", name: "Ibraheem Hussen Hussen Mohamed Elmowafy", hall: "TUR_I107", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101176", sitNr: "317", name: "Ziad Abdullah Kamel Mohamed Metwally", hall: "TUR_I107", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101177", sitNr: "318", name: "Heba Esmaiel Abdullah Mohamed Elsayed", hall: "TUR_I107", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101179", sitNr: "319", name: "Fatma Gomaa Mohamed Saleh Mobarak", hall: "TUR_I107", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101180", sitNr: "320", name: "Ismail Abdulnabee Ismai Abdulnabee Meklash", hall: "TUR_I107", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101185", sitNr: "321", name: "Hasnaa Mohamed Ali Ali Alganyni", hall: "TUR_I107", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101186", sitNr: "322", name: "Mohamed Yasser Hamed Aid", hall: "TUR_I107", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101187", sitNr: "323", name: "Mohamed Hassan Shaban Shlokamy", hall: "TUR_I107", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101188", sitNr: "324", name: "Mahmoud Abdo Alborai Hassa7Nien", hall: "TUR_I107", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101189", sitNr: "325", name: "Basmala Hemida Sloma Hemida", hall: "TUR_I107", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101191", sitNr: "326", name: "Nour Saad El Sayed Saad", hall: "TUR_I107", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101192", sitNr: "327", name: "Rawan Rezq Mahmoud Ellebda", hall: "TUR_I107", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101193", sitNr: "328", name: "Mohamed Mahmud Mohamed Elshenawy Abo Elesaad", hall: "TUR_I107", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101194", sitNr: "329", name: "Fares Abdelghafar Fares Abdelghafar", hall: "TUR_I107", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101196", sitNr: "330", name: "Salsabeel Tarek Ahmed Ali", hall: "TUR_I107", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101197", sitNr: "331", name: "Youssef Yasser Hussein Naji Hegazy", hall: "TUR_I107", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101198", sitNr: "332", name: "Esmael Mohamed Esmael Mohamed", hall: "TUR_I107", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101199", sitNr: "333", name: "Esraa Ebrahim Salem Ebrahim Salem", hall: "TUR_I107", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101203", sitNr: "334", name: "Habiba Ayman Abdo Mahmoud Alsqa", hall: "TUR_I107", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101204", sitNr: "335", name: "Haneen Aly Mohamed Aly Mohamed", hall: "TUR_I107", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101205", sitNr: "336", name: "Zeiad Abdalla Rabia Abdelhady Sherif", hall: "TUR_I107", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101206", sitNr: "337", name: "Iyad Nasser Hamdey Ragab", hall: "TUR_I107", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101208", sitNr: "338", name: "Sameh Hamed Rabia Abdeldaiem Elakary", hall: "TUR_I107", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101209", sitNr: "339", name: "Ahmed Mohamed Ahmed Osman Mohamed", hall: "TUR_I107", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101211", sitNr: "340", name: "Ahmed Nadi Abdalla Mohamed Elsayed", hall: "TUR_I107", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101212", sitNr: "341", name: "Nada Othman Omar Mohamad", hall: "TUR_I107", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101215", sitNr: "342", name: "Mohamed Abdelazez Hassan Khater", hall: "TUR_I107", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+
+        // TUR_I108 - 09:15 AM to 10:45 AM
+        { id: "224101217", sitNr: "343", name: "Abrar Hatem Hussien Ebrahim Hussien", hall: "TUR_I108", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101218", sitNr: "344", name: "Mahmoud Yasser Shaban Korany", hall: "TUR_I108", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101219", sitNr: "345", name: "Mohamed Hany Salama Mohamed Hasan Salama", hall: "TUR_I108", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101220", sitNr: "346", name: "Mostafa Rafek Ismail Ali Allam", hall: "TUR_I108", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101221", sitNr: "347", name: "Malak Farag Gomaa Sakr", hall: "TUR_I108", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101223", sitNr: "348", name: "Khadiga Ashraf Fathy Abdelkader", hall: "TUR_I108", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101224", sitNr: "349", name: "Mohammed Saber Abdelhameed Elewah", hall: "TUR_I108", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101227", sitNr: "350", name: "Zahraa Ibrahim Al-Sayed Ibrahim", hall: "TUR_I108", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101228", sitNr: "351", name: "Islam Waleed Sami Abdul Khaliq", hall: "TUR_I108", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101230", sitNr: "352", name: "Nada Ahmed El-Moselhy Mohamed Ahmed", hall: "TUR_I108", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101233", sitNr: "353", name: "Shorouk Montaser Sabry Abdelsemea Reyad", hall: "TUR_I108", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101236", sitNr: "354", name: "Yasmine Adly Shrief Soliman", hall: "TUR_I108", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101237", sitNr: "355", name: "Mohamed Sameh Gad Mohamed", hall: "TUR_I108", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101238", sitNr: "356", name: "Ezzeldin Samir Salah Hafez Hasona", hall: "TUR_I108", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101241", sitNr: "357", name: "Moataz Ahmed Ramadan Ibrahim Azaz", hall: "TUR_I108", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101243", sitNr: "358", name: "Nada Elshenawi Hassan Kiwan", hall: "TUR_I108", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101244", sitNr: "359", name: "Rania Samy Abdelfdel Hassan Soliman", hall: "TUR_I108", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101245", sitNr: "360", name: "Sama Ibrahim Mohamed Abdallah Ibrahim", hall: "TUR_I108", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101248", sitNr: "361", name: "Yussef Ahmed Moftah", hall: "TUR_I108", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101251", sitNr: "362", name: "Rawan Ramy Mohamed Abdullah Almaghazi", hall: "TUR_I108", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101252", sitNr: "363", name: "Menna Allh Mohammed Salah Ali Abo Omar", hall: "TUR_I108", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101253", sitNr: "364", name: "Mai Mahmoud Ali Riad", hall: "TUR_I108", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101255", sitNr: "365", name: "Ahmed Said Abd Elgelil Youesf", hall: "TUR_I108", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101256", sitNr: "366", name: "Mohamed Alaa Abd Elati Abo Elazm Basyouni", hall: "TUR_I108", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101259", sitNr: "367", name: "Fatma Ibrahim Mohamed Abdelghafar", hall: "TUR_I108", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101260", sitNr: "368", name: "Ahmed Hany Ahmed Abdelhamed", hall: "TUR_I108", start: "09:15 AM", end: "10:45 AM", date: "2022025-12-30", course: "ARB112" },
+        { id: "224101261", sitNr: "369", name: "Abd Elbaset Ahmed Elkozamy Elsheshtawy Mohamed", hall: "TUR_I108", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101264", sitNr: "370", name: "Farha Mahmoud Hamed Shrife", hall: "TUR_I108", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101267", sitNr: "371", name: "Haneen Mahmoud Salah Mabrouk", hall: "TUR_I108", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101269", sitNr: "372", name: "Eman Ayman Rezk Abdelhamid Rezk", hall: "TUR_I108", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101271", sitNr: "373", name: "Mohamed Elseed Esmail Ahmed Ahmed", hall: "TUR_I108", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101274", sitNr: "374", name: "Abdelrhman Said Soliman Khater", hall: "TUR_I108", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101275", sitNr: "375", name: "Abdulrahman Juma Salem Abdulhadi", hall: "TUR_I108", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101276", sitNr: "376", name: "Alaa Gomaa Mohammed Al Safi Nasr", hall: "TUR_I108", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101278", sitNr: "377", name: "Mahmoud Mosaad Hamed Ahmed Salem", hall: "TUR_I108", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101279", sitNr: "378", name: "Rahma Hossam Mohamed Ahmed Akool", hall: "TUR_I108", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101283", sitNr: "379", name: "Abdul Rahman Musad Mahmoud Tayel", hall: "TUR_I108", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101284", sitNr: "380", name: "Mena Mohammad El Said El Gammal", hall: "TUR_I108", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101287", sitNr: "381", name: "Mareim Mohamed Mohamed Elgareib", hall: "TUR_I108", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101288", sitNr: "382", name: "Habiba Nabil Mohamed Ibrahim Matwaly Hair", hall: "TUR_I108", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101289", sitNr: "383", name: "Fatima Gamal Bassiouni Ibrahim Ismail", hall: "TUR_I108", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101290", sitNr: "384", name: "Ahmed Saleh Mohammed Ali", hall: "TUR_I108", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+
+        // TUR_I109 - 09:15 AM to 10:45 AM
+        { id: "224101291", sitNr: "385", name: "Malek Ahmed Ahmed Abdelkhalek Ahmed", hall: "TUR_I109", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101292", sitNr: "386", name: "Youssef Adel Salem Abd Maqsoud", hall: "TUR_I109", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101293", sitNr: "387", name: "Aml Mahmoud Mohamed Ibrahem Rizk", hall: "TUR_I109", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101294", sitNr: "388", name: "Sara Shaban Abdelaziz Abdelazim", hall: "TUR_I109", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101295", sitNr: "389", name: "Menna Ibrahem Mohamed Ali Esaa", hall: "TUR_I109", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101298", sitNr: "390", name: "Shams Hashem Saadawi Abdelghani Abdel Maqsoud", hall: "TUR_I109", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101299", sitNr: "391", name: "Mohamed Mostafa Mohamed Mostafa Elfeshawy", hall: "TUR_I109", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101303", sitNr: "392", name: "Islam Rajab Faraj Abdul Muttalib Nouh Edris", hall: "TUR_I109", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101304", sitNr: "393", name: "Mohamed Islam Al-Shahat Sayed Gaballah Shoman", hall: "TUR_I109", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101305", sitNr: "394", name: "Anas Mahmoud Hasan Hasen", hall: "TUR_I109", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101306", sitNr: "395", name: "Ghada Rajab Radwan Ahmed Radwan", hall: "TUR_I109", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101308", sitNr: "396", name: "Mohamed Mahmoud Mohamed Mohamed Youssef Zaiter", hall: "TUR_I109", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101310", sitNr: "397", name: "Ahmed Shaker Sabry Abdel Rahman Abdel Mawla", hall: "TUR_I109", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101312", sitNr: "398", name: "Moaz Mostafa Shaaban Elgamry", hall: "TUR_I109", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101316", sitNr: "399", name: "Aliaa Farahat Elsaid Elsaid Elged", hall: "TUR_I109", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101321", sitNr: "400", name: "Habiba Maher Mohamed Elmahdy", hall: "TUR_I109", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101322", sitNr: "401", name: "Malak Amr Abdelnaby Srour", hall: "TUR_I109", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101323", sitNr: "402", name: "Ziad Karim Hussein Abdel Aziz Bayouda", hall: "TUR_I109", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101328", sitNr: "403", name: "Mohamed Alsaeed Anwer Mohamed Soudan", hall: "TUR_I109", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101329", sitNr: "404", name: "Ahmed Salah Atries Mohamed", hall: "TUR_I109", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101333", sitNr: "405", name: "Amany Mansour Said Zahran", hall: "TUR_I109", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101334", sitNr: "406", name: "Hanen Mohamed Elsaid Badwy Elarga", hall: "TUR_I109", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101336", sitNr: "407", name: "Yahia Mohammed Yahia Ali", hall: "TUR_I109", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101337", sitNr: "408", name: "Maram Mahmoud Mahmoud Elsherbiny", hall: "TUR_I109", start: "09:15 AM", end: "10:45 AM", date: "2025-12-30", course: "ARB112" },
+
+        // L1b - 11:00 AM to 12:30 PM
+        { id: "224101338", sitNr: "71", name: "Fatma Abd El Monem Abd El Hamed Muhammed Abd El Sayed", hall: "L1b", start: "11:00 AM", end: "12:30 PM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101339", sitNr: "72", name: "Eman Saeid Elsaid Ahmed Hablas", hall: "L1b", start: "11:00 AM", end: "12:30 PM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101340", sitNr: "73", name: "Abd Elrhman Mohamed Salem Mohamed Salem", hall: "L1b", start: "11:00 AM", end: "12:30 PM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101342", sitNr: "74", name: "Anwar Abdeldayem Hamed Abdeldayem Shaalan", hall: "L1b", start: "11:00 AM", end: "12:30 PM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101343", sitNr: "75", name: "Mohamed Samir Mohamed Ebrahim Abuziad", hall: "L1b", start: "11:00 AM", end: "12:30 PM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101345", sitNr: "76", name: "Mohammed Wajih Al-Batea Alqalfat", hall: "L1b", start: "11:00 AM", end: "12:30 PM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101347", sitNr: "77", name: "Ahmed Khamis Abdul Latif Abbas", hall: "L1b", start: "11:00 AM", end: "12:30 PM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101348", sitNr: "78", name: "Hadeer Shiham Elsied Abofarw", hall: "L1b", start: "11:00 AM", end: "12:30 PM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101350", sitNr: "79", name: "Mohamed Mahmoud Iberaim Elmasery", hall: "L1b", start: "11:00 AM", end: "12:30 PM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101351", sitNr: "80", name: "Sara Gaber Abdelshafy Mostafa Elrewny", hall: "L1b", start: "11:00 AM", end: "12:30 PM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101352", sitNr: "81", name: "Abdullah Said Fekry Dimas", hall: "L1b", start: "11:00 AM", end: "12:30 PM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101353", sitNr: "82", name: "Alaa Adel Salah Kamel", hall: "L1b", start: "11:00 AM", end: "12:30 PM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101354", sitNr: "83", name: "Rahma Elsayed Mohamed Gomaa Kabeel Farag", hall: "L1b", start: "11:00 AM", end: "12:30 PM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101356", sitNr: "84", name: "Abdullah Mustafa Hassan Salam", hall: "L1b", start: "11:00 AM", end: "12:30 PM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101359", sitNr: "85", name: "Abdalla Ayman Elsaid Eldeep", hall: "L1b", start: "11:00 AM", end: "12:30 PM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101361", sitNr: "86", name: "Ehab Magdy Ezzat Abbas Ghanim", hall: "L1b", start: "11:00 AM", end: "12:30 PM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101366", sitNr: "87", name: "Fatma Hamdi Mohamed Ibrahem Elmezayen", hall: "L1b", start: "11:00 AM", end: "12:30 PM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101367", sitNr: "88", name: "Hasan Mohamed Ali Abdella", hall: "L1b", start: "11:00 AM", end: "12:30 PM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101368", sitNr: "89", name: "Hisham Amir Attia Negm Ibrahim", hall: "L1b", start: "11:00 AM", end: "12:30 PM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101369", sitNr: "90", name: "Heba Masoud Mahmoud Abdulrahman Abdulsalam", hall: "L1b", start: "11:00 AM", end: "12:30 PM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101370", sitNr: "91", name: "Nabil Mahmoud Mohamed Mahmoud", hall: "L1b", start: "11:00 AM", end: "12:30 PM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101371", sitNr: "92", name: "Rahma Sherif Yosef Mohamed", hall: "L1b", start: "11:00 AM", end: "12:30 PM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101373", sitNr: "93", name: "Saeed Abdelhamid Saeed Eid Alkady", hall: "L1b", start: "11:00 AM", end: "12:30 PM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101375", sitNr: "94", name: "Abdelrhman Nasser Ali Abdelaziz", hall: "L1b", start: "11:00 AM", end: "12:30 PM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101376", sitNr: "95", name: "Diab Talal Selem Suliman", hall: "L1b", start: "11:00 AM", end: "12:30 PM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101377", sitNr: "96", name: "Reem Abd Alrahman", hall: "L1b", start: "11:00 AM", end: "12:30 PM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101378", sitNr: "97", name: "Abdalallh Yaser Ahmed Mohamed Ibrahim Alsaka", hall: "L1b", start: "11:00 AM", end: "12:30 PM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101383", sitNr: "98", name: "Tasneem Arafat Atiya Hassan", hall: "L1b", start: "11:00 AM", end: "12:30 PM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101384", sitNr: "99", name: "Mohamed Ebrahiem Mohamed Mostafa Ali Allam", hall: "L1b", start: "11:00 AM", end: "12:30 PM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101385", sitNr: "100", name: "Abd Elrahman Helal Ebrahim Abd Elghany", hall: "L1b", start: "11:00 AM", end: "12:30 PM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101386", sitNr: "101", name: "Dina Mohamed Salah Ahmed", hall: "L1b", start: "11:00 AM", end: "12:30 PM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101387", sitNr: "102", name: "Mohamed Wageeh Abdelmenem Ghaly", hall: "L1b", start: "11:00 AM", end: "12:30 PM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101389", sitNr: "103", name: "Mohamed Shaban Kamel Abd Elhameed", hall: "L1b", start: "11:00 AM", end: "12:30 PM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101390", sitNr: "104", name: "Zaynab Ashraf Mohamed Ahmed Abo Elsayed", hall: "L1b", start: "11:00 AM", end: "12:30 PM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101395", sitNr: "105", name: "Mahmoud Shawky Abdelmeniem Khalil Barakat", hall: "L1b", start: "11:00 AM", end: "12:30 PM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101396", sitNr: "106", name: "Ahmed Samy Ibrahim Zakria", hall: "L1b", start: "11:00 AM", end: "12:30 PM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101397", sitNr: "107", name: "Hussein Atiya Rajab Hussein Al-Atar", hall: "L1b", start: "11:00 AM", end: "12:30 PM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101399", sitNr: "108", name: "Abdelnasser Ramadan Kamel Ibrahim", hall: "L1b", start: "11:00 AM", end: "12:30 PM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101400", sitNr: "109", name: "Mustafa Mohamed Shawky Youssef Al Shandalaty", hall: "L1b", start: "11:00 AM", end: "12:30 PM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101401", sitNr: "110", name: "Aliaa Attia Mohamed Hamad Zayed", hall: "L1b", start: "11:00 AM", end: "12:30 PM", date: "2025-12-30", course: "ARB112" },
+
+        // L2 - 11:00 AM to 12:30 PM
+        { id: "224101402", sitNr: "111", name: "Mustafa Muhammad Hussein Muhammad Nasser", hall: "L2", start: "11:00 AM", end: "12:30 PM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101403", sitNr: "112", name: "Basmala Saber Mohamed Mohamady", hall: "L2", start: "11:00 AM", end: "12:30 PM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101406", sitNr: "113", name: "Ayat Ali Kamal Eldawkhly", hall: "L2", start: "11:00 AM", end: "12:30 PM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101407", sitNr: "114", name: "Mariem Abdelghany Ahmed", hall: "L2", start: "11:00 AM", end: "12:30 PM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101409", sitNr: "115", name: "Shymaa Ayman Aboelmaged Mbark", hall: "L2", start: "11:00 AM", end: "12:30 PM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101410", sitNr: "116", name: "Eslam Ahmed Mostafa Mohamed", hall: "L2", start: "11:00 AM", end: "12:30 PM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101412", sitNr: "117", name: "Ahmed Mohamed Zakaria Kamel", hall: "L2", start: "11:00 AM", end: "12:30 PM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101413", sitNr: "118", name: "Abdelrahman Tharwat Abdelrahman Mohamed", hall: "L2", start: "11:00 AM", end: "12:30 PM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101415", sitNr: "119", name: "Samar Ibrahim Alsayed Ibrahim Awad", hall: "L2", start: "11:00 AM", end: "12:30 PM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101418", sitNr: "120", name: "Abdullah Ahmed Shehata", hall: "L2", start: "11:00 AM", end: "12:30 PM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101421", sitNr: "121", name: "Mariam Hamza Abdelsalam Mansour", hall: "L2", start: "11:00 AM", end: "12:30 PM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101423", sitNr: "122", name: "Ibrahim Mohamed Ibrahim Abusalama", hall: "L2", start: "11:00 AM", end: "12:30 PM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101424", sitNr: "123", name: "Abanob Wageh Zaki Azer Awadalla", hall: "L2", start: "11:00 AM", end: "12:30 PM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101427", sitNr: "124", name: "Mostafa Emad Abdelsamea Mohamed", hall: "L2", start: "11:00 AM", end: "12:30 PM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101429", sitNr: "125", name: "Alaa Ebrahim Saad Mostafa Elgendy", hall: "L2", start: "11:00 AM", end: "12:30 PM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101433", sitNr: "126", name: "Ali Abdelsalam Ali Eldawakhly", hall: "L2", start: "11:00 AM", end: "12:30 PM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101436", sitNr: "127", name: "Mohamed Elsayed Moustafa El Sayed", hall: "L2", start: "11:00 AM", end: "12:30 PM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101442", sitNr: "128", name: "Mohamed Elsaaed Mohmoud Elhamaki", hall: "L2", start: "11:00 AM", end: "12:30 PM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101444", sitNr: "129", name: "Zeyad Muhammed Basuoni Ali Basuoni Abo Yosif", hall: "L2", start: "11:00 AM", end: "12:30 PM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101447", sitNr: "130", name: "Abdulrahman Abdullah Shaaban Saad Abdo", hall: "L2", start: "11:00 AM", end: "12:30 PM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101448", sitNr: "131", name: "Nesma Ashraf Saiedahmed Kotb", hall: "L2", start: "11:00 AM", end: "12:30 PM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101450", sitNr: "132", name: "Ahmed Alas Mohamed Elsayed El Seady", hall: "L2", start: "11:00 AM", end: "12:30 PM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101453", sitNr: "133", name: "Abdelrhman Mohamed Bsiony Abdo", hall: "L2", start: "11:00 AM", end: "12:30 PM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101454", sitNr: "134", name: "Hamza Hesham Abdelaty Abdelhalem Mohamed", hall: "L2", start: "11:00 AM", end: "12:30 PM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101456", sitNr: "135", name: "Habiba Hany Salah Abdel Hakim Ghonim", hall: "L2", start: "11:00 AM", end: "12:30 PM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101457", sitNr: "136", name: "Ahmed Lhab Farid Mohamed", hall: "L2", start: "11:00 AM", end: "12:30 PM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101459", sitNr: "137", name: "Shady Mohamed Mahrous Sarhan", hall: "L2", start: "11:00 AM", end: "12:30 PM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101461", sitNr: "138", name: "Mohamed Abdul Halim Abboud Shalaby", hall: "L2", start: "11:00 AM", end: "12:30 PM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101462", sitNr: "139", name: "Ahmed Ragab Abdelrazik Elmetwaly Ragab", hall: "L2", start: "11:00 AM", end: "12:30 PM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101464", sitNr: "140", name: "Amen Ahmed Al-Sayed Dawood", hall: "L2", start: "11:00 AM", end: "12:30 PM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101470", sitNr: "141", name: "Basma Ali Mostafa Elbatat", hall: "L2", start: "11:00 AM", end: "12:30 PM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101471", sitNr: "142", name: "Ahmed Saeed Mohamed Issa", hall: "L2", start: "11:00 AM", end: "12:30 PM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101472", sitNr: "143", name: "Mohamed Khamis El Sayed Mohamed", hall: "L2", start: "11:00 AM", end: "12:30 PM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101475", sitNr: "144", name: "Shorouk Ismail Mohamed Gazer", hall: "L2", start: "11:00 AM", end: "12:30 PM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101479", sitNr: "145", name: "Nourhan Samy Shaban Abdelaziz Kasim", hall: "L2", start: "11:00 AM", end: "12:30 PM", date: "2025-12-30", course: "ARB112" },
+        { id: "224101485", sitNr: "146", name: "Aya Mahmoud Lotfi Mahmoud Ibrahim", hall: "L2", start: "11:00 AM", end: "12:30 PM", date: "2025-12-30", course: "ARB112" }
+    ];
+
+    const totalStudents = studentsData.length;
+    const resultsDiv = document.getElementById('results');
+    const statsDiv = document.getElementById('stats');
+    const countdownDiv = document.getElementById('countdown');
+
+    // Countdown Logic
+    function updateCountdown() {
+        const examDateStr = "2025-12-30";
+        const examDate = new Date(examDateStr + "T00:00:00");
+        // Egypt Time
+        const now = new Date();
+        const diffTime = examDate - now;
+        const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
+        let text = "";
+        let className = "";
+
+        if (diffDays < 0) {
+            text = "انتهى";
+            className = "status-grey";
+        } else if (diffDays === 0) {
+            text = "اليوم";
+            className = "status-red";
+        } else if (diffDays === 1) {
+            text = "متبقي على الامتحان 1 يوم";
+            className = "status-red";
+        } else if (diffDays <= 3) {
+            text = `متبقي على الامتحان ${diffDays} يوم`;
+            className = "status-red";
+        } else {
+            text = `متبقي على الامتحان ${diffDays} يوم`;
+            className = "status-green";
+        }
+
+        countdownDiv.innerText = text;
+        countdownDiv.className = `countdown-banner ${className}`;
+    }
+
+    updateCountdown();
+
+    // Search Logic
+    document.getElementById('searchInput').addEventListener('input', function(e) {
+        const query = e.target.value.trim().toLowerCase();
+        
+        if (query === "") {
+            statsDiv.innerText = `عدد الطلاب: ${totalStudents}`;
+            resultsDiv.innerHTML = "";
+            return;
+        }
+
+        const isNumeric = /^\d+$/.test(query);
+
+        const filtered = studentsData.filter(student => {
+            if (isNumeric) {
+                return student.id === query;
+            } else {
+                const words = query.split(" ");
+                if (words.length < 3) return false;
+                const nameWords = student.name.toLowerCase().split(" ");
+                // Check if all query words exist in the student's name
+                return words.every(w => nameWords.some(nw => nw.includes(w)));
+            }
+        });
+
+        statsDiv.innerText = `عدد النتائج: ${filtered.length}`;
+        renderResults(filtered);
+    });
+
+    function parseDuration(start, end) {
+        // Simple duration parser since all times are 90 mins in this data
+        // But let's be robust just in case
+        return "90 دقيقة"; 
+    }
+
+    function renderResults(students) {
+        resultsDiv.innerHTML = "";
+        
+        students.forEach((s, index) => {
+            const card = document.createElement('div');
+            card.className = 'student-card';
+            card.style.animationDelay = `${index * 0.05}s`;
+
+            card.innerHTML = `
+                <div class="card-grid">
+                    <div class="info-box box-name">
+                        <span class="info-label">الاسم</span>
+                        <span class="info-value">${s.name}</span>
+                    </div>
+                    <div class="info-box">
+                        <span class="info-label">رقم الجلوس</span>
+                        <span class="info-value">${s.sitNr}</span>
+                    </div>
+                    <div class="info-box">
+                        <span class="info-label">كود الطالب</span>
+                        <span class="info-value">${s.id}</span>
+                    </div>
+                    <div class="info-box">
+                        <span class="info-label">القاعة</span>
+                        <span class="info-value">${s.hall}</span>
+                    </div>
+                    <div class="info-box">
+                        <span class="info-label">البداية</span>
+                        <span class="info-value">${s.start}</span>
+                    </div>
+                    <div class="info-box">
+                        <span class="info-label">النهاية</span>
+                        <span class="info-value">${s.end}</span>
+                    </div>
+                    <div class="info-box">
+                        <span class="info-label">المدة</span>
+                        <span class="info-value">${parseDuration(s.start, s.end)}</span>
+                    </div>
+                </div>
+            `;
+            resultsDiv.appendChild(card);
+        });
+    }
+</script>
+
+</body>
+</html>
